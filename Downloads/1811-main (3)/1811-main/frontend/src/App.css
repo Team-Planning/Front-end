@@ -87,6 +87,7 @@ p {
   max-width: 950px;
   margin: 40px auto;
   border-top: 4px solid #086679;
+  width: 90%;
 }
 
 .fila-inputs {
@@ -189,10 +190,11 @@ button {
   border-radius: 12px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   border-top: 4px solid #007b8b;
-  width: 70%;
-  max-width: 900px;
+  width: 85%;
+  max-width: 1000px;
   text-align: center;
   position: relative;
+  margin: 0 auto;
 }
 
 /* ===== PANEL DE RESULTADOS (estética similar a la captura) ===== */
@@ -209,8 +211,9 @@ button {
 .tabs {
   display: flex;
   gap: 12px;
-  justify-content: flex-start;
+  justify-content: center;
   padding: 8px 6px 14px 6px;
+  flex-wrap: wrap;
 }
 
 .tab {
@@ -253,6 +256,30 @@ button {
 
 .tab.accesible:not(.active), .tab.no-accesible:not(.active) { background: #fff; border: 1px solid rgba(8,102,121,0.06); }
 
+.tabs-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  padding: 22px;
+  border-top: 4px solid #007b8b;
+}
+
+.tab-content {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .results-list {
   padding-top: 8px;
 }
@@ -261,13 +288,14 @@ button {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 30px;
+  gap: 20px;
+  align-items: flex-end;
 }
 
 .filtros-card .campo {
   flex: 1;
-  min-width: 200px;
-  max-width: 250px;
+  min-width: 180px;
+  max-width: 240px;
   text-align: left;
 }
 
@@ -311,40 +339,50 @@ button {
   padding: 18px 20px;
   margin: 12px 0;
   box-shadow: 0 6px 14px rgba(15,105,140,0.06);
-
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .resultado-card:hover {
-  transform: scale(1.02);       /* 👈 Efecto al pasar el mouse */
+  transform: scale(1.02);
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
 }
 
-
 .resultado-card h4 {
-  margin: 0 0 6px 0;
+  margin: 0 0 8px 0;
   color: #073f4a;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 800;
+  width: 100%;
 }
+
 .resultado-card p {
-  margin: 3px 0;
+  margin: 4px 0;
   font-size: 14px;
+  width: 100%;
 }
 
 .resultado-card .subtitulo {
   color: #2b6b73;
   font-size: 0.95rem;
+  margin-bottom: 12px;
+  width: 100%;
 }
 
 .resultado-card .meta {
   display: flex;
-  gap: 16px;
-  justify-content: flex-start;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
   margin-top: 10px;
   color: #2b6b73;
   font-size: 0.95rem;
+  width: 100%;
 }
 
 .margen.positivo {
@@ -407,10 +445,10 @@ button {
   margin-top: 1rem;
   gap: 1rem;
 }
-/* PAGINACIÓN COMPACTA */
+/* ==== PAGINACIÓN COMPACTA ==== */
 .paginacion {
   display: flex;
-  gap: 8px;
+  gap: 4px;
   justify-content: center;
   align-items: center;
   margin-top: 16px;
@@ -421,11 +459,11 @@ button {
   background: #007b8b;
   color: #fff;
   border: none;
-  padding: 6px 10px;
-  border-radius: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
   font-weight: 600;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
 }
 
 .pagin-boton[disabled] {
@@ -436,33 +474,34 @@ button {
 
 .paginacion-numeros {
   display: flex;
-  gap: 5px;
+  gap: 3px;
   align-items: center;
 }
 
 .pagin-num {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: none;
   background: #f0f4f5;
   color: #086679;
   font-weight: 600;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
+  padding: 0;
 }
 
 .pagin-num.current {
   background: #007b8b;
   color: white;
-  box-shadow: 0 3px 8px rgba(0,123,139,0.15);
+  box-shadow: 0 2px 6px rgba(0,123,139,0.15);
 }
 
 .pagin-ellipsis {
   color: #a5c8ca;
   font-weight: 600;
-  padding: 0 3px;
-  font-size: 0.85rem;
+  padding: 0 2px;
+  font-size: 0.75rem;
 }
 
   .paginacion-numeros {
@@ -606,6 +645,118 @@ button {
   margin-top: 1rem;
   color: #086679;
 }
+
+/* ==== ESTILOS PARA FAVORITOS ==== */
+.resultado-card-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.btn-favorito {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn-favorito:hover {
+  transform: scale(1.2);
+}
+
+.boton-favoritos {
+  background-color: #007b8b;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.boton-favoritos:hover {
+  background-color: #086679;
+  transform: scale(1.05);
+}
+
+.favoritos-container {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  border-top: 4px solid #007b8b;
+  max-width: 1000px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.favoritos-container h2 {
+  color: #007b8b;
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+/* ==== MODAL DE REGISTRO ==== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-contenido {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+.modal-contenido h2 {
+  color: #007b8b;
+  margin-bottom: 15px;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.modal-form .campo {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.modal-form .campo label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #086679;
+}
+
+.modal-form .campo input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
 select {
   max-width: 350px;
   width: 100%;
